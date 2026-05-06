@@ -1,29 +1,5 @@
 # focus — To-Do App
 
-> Proyecto de portfolio construido con React + Tailwind CSS + Vite.
-> Diseñado para aprender frontend moderno con mentalidad profesional.
-
-![Focus App Preview](https://via.placeholder.com/800x400/0F0F13/7C6AF7?text=focus+app)
-
-## 🚀 Setup rápido
-
-```bash
-# 1. Instalar dependencias
-npm install
-
-# 2. Correr en desarrollo (hot reload)
-npm run dev
-
-# 3. Build para producción
-npm run build
-
-# 4. Preview del build
-npm run preview
-```
-
-Abre http://localhost:5173 en tu navegador.
-
----
 
 ## 🗂️ Estructura del proyecto
 
@@ -100,7 +76,6 @@ Para cambiar el tema completo, edita solo estas variables.
 
 ---
 
-## 📚 Qué aprendiste construyendo esto
 
 - Componentes React con Single Responsibility Principle
 - Custom hooks para separar lógica de presentación
@@ -111,28 +86,3 @@ Para cambiar el tema completo, edita solo estas variables.
 - Persistencia con `localStorage`
 - Accesibilidad: `aria-label`, `role`, `aria-live`
 
----
-
-## 🔜 Próximos pasos (para el portfolio)
-
-- [ ] Dark mode toggle
-- [ ] Categorías / etiquetas por tarea  
-- [ ] Fecha límite (due date)
-- [ ] Animaciones con Framer Motion
-- [ ] Tests con Vitest + Testing Library
-- [ ] Deploy en Vercel (gratis, en 2 minutos)
-
----
-
-## 🚀 Deploy en Vercel
-
-```bash
-npm i -g vercel
-vercel
-```
-
-O conecta tu repositorio en vercel.com — auto-detecta Vite.
-
----
-
-Construido con ❤️ como proyecto de portfolio frontend.
