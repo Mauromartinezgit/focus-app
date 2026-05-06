@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────
+   DESIGN SYSTEM — CSS Custom Properties
+   Cambia estos valores para cambiar el tema
+   completo de la app en un solo lugar.
+───────────────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --bg:         #0F0F13;
+  --surface:    #1A1A24;
+  --surface-2:  #22222F;
+
+  /* Borders */
+  --border:     #2A2A38;
+  --border-2:   #44445A;
+
+  /* Brand */
+  --accent:     #7C6AF7;
+  --accent-h:   #9585F9;
+  --accent-dim: rgba(124, 106, 247, 0.12);
+
+  /* Text */
+  --text:       #F0F0F5;
+  --muted:      #6B6B85;
+  --muted-2:    #44445A;
+
+  /* Semantic */
+  --success:    #4ADE80;
+  --success-dim:rgba(74, 222, 128, 0.08);
+  --danger:     #F87171;
+  --danger-dim: rgba(248, 113, 113, 0.1);
+
+  /* Typography */
+  --font-head: 'Sora', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  /* Spacing (8pt grid) */
+  --radius:    12px;
+  --radius-sm: 8px;
+}
+
+/* ── Base Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* ── Typography Utilities ── */
+.font-head { font-family: var(--font-head); }
+
+/* ── Animations ── */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(0.85); }
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-scale-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animate-pulse-glow  { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-slide-in    { animation: slide-in 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+.animate-fade-in     { animation: fade-scale-in 0.2s ease; }
+
+/* ── Focus Ring (accesibilidad) ── */
+.focus-ring:focus-within {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+/* ── Progress Bar ── */
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--success));
+  border-radius: 4px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Drag & Drop ── */
+.task-dragging {
+  opacity: 0.4;
+  transform: scale(0.98);
+  border-color: var(--accent) !important;
+  cursor: grabbing;
+}
+
+.task-drag-over {
+  border-color: var(--accent) !important;
+  background: var(--accent-dim) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(124, 106, 247, 0.15);
+}
+
+/* Cursor grab en el handle */
+.drag-handle { cursor: grab; }
+.drag-handle:active { cursor: grabbing; }
+
+/* ── Scrollbar styling ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border-2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--muted-2); }
+
+/* ── Input base reset ── */
+input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: var(--font-body);
+  width: 100%;
+}
+input::placeholder { color: var(--muted); }
+
+/* ── Responsive: mobile first ── */
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat-value  { font-size: 22px !important; }
+}
